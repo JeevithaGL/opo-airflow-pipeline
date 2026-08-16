@@ -1,0 +1,20 @@
+services:
+
+  jee-airflow:
+
+    build: .
+
+    volumes:
+      - ./airflow:/opt/airflow
+      - "C:/Users/Jeevitha/OneDrive/Documents/opo_files:/opt/airflow/data"
+
+    ports:
+      - "8080:8080"
+
+    command: airflow standalone
+
+  sleek-smtp:
+
+    image: bytemark/smtp
+
+    restart: always
